@@ -5107,9 +5107,44 @@ body.is-unboxing.unbox-kit-open .package-seal {
 
 .camera-mobile-portrait .lens-lab-controls,
 .camera-mobile-portrait .shutter-training-controls {
-  position:fixed;
-  top:calc(var(--nav-height) + 12 * var(--mobile-unit) - 100px);
+  position: fixed;
+  top: calc(var(--nav-height) + 12 * var(--mobile-unit) - 100px);
 }
 .camera-mobile-portrait .shutter-duration-display {
-  bottom:calc(220 * var(--mobile-unit));
+  bottom: calc(220 * var(--mobile-unit));
+}
+
+/* 3·4번 탭의 세로 구도: PC 장면 중앙을 남기고 조작부는 얇은 2열로 정리합니다. */
+.camera-mobile-portrait .lens-lab-controls,
+.camera-mobile-portrait .shutter-training-controls {
+  position: fixed;
+  top: calc(var(--nav-height) + 62 * var(--mobile-unit) - 100px);
+  left: calc(14 * var(--mobile-unit));
+  width: calc(100% - 28 * var(--mobile-unit));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: calc(20 * var(--mobile-unit));
+  padding: calc(10 * var(--mobile-unit));
+  box-sizing: border-box;
+  background: rgb(245 245 244 / 0.78);
+}
+.camera-mobile-portrait .lens-lab-controls label + label,
+.camera-mobile-portrait .shutter-training-controls label + label {
+  margin-top: 0;
+}
+.camera-mobile-portrait .lens-lab-controls label,
+.camera-mobile-portrait .shutter-training-controls label {
+  font-size: calc(10 * var(--mobile-unit));
+}
+.camera-mobile-portrait .lens-lab-controls output,
+.camera-mobile-portrait .shutter-training-controls output {
+  font-size: calc(13 * var(--mobile-unit));
+}
+.camera-mobile-portrait .shutter-duration-display {
+  bottom: calc(205 * var(--mobile-unit));
+  width: calc(170 * var(--mobile-unit));
+}
+.camera-mobile-portrait .shutter-theme,
+.camera-mobile-portrait .shutter-album {
+  bottom: calc(14 * var(--mobile-unit));
 }
