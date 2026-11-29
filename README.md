@@ -1,18 +1,33 @@
-# X-T3 interactive camera guide
+# FUJIFILM X-T3 체험 웹
 
-Open `index.html` in a browser. Local assets are bundled; no build step is needed.
+배송이 오기 전에 카메라를 열어 보고, 직접 조작하며 익히는 정적 웹사이트입니다.
 
-- `index.html`: the only page entry; navigation and section markup.
-- `style.css`: layout and visual presentation.
-- `script.js`: Three.js initialization, chapter navigation and camera poses.
-- `intro.js`, `tape-audio.js`: unboxing and seal interaction.
-- `explorer.js`, `tool-physics.js`: camera tools, physical controls and tool motion.
-- `shutter-lab.js`: moving target, night sky, exposure simulation and album.
-- `web-audio.js`: interface, shutter, dial and rail audio.
-- `models/model-data.js`: browser-loadable compressed camera data.
-- `models/quad-wire-data.js`: loaded only when wireframe is first enabled.
-- `models/hdri-data.js`, `models/worn-metal-data.js`: environment and material data.
-- `models/xt3_01-textured.glb`: editable/export source retained for future model work; not downloaded by the page.
-- `images/`, `libs/`: referenced local assets and bundled vendor library.
+## 실행
 
-Chapter changes use navigation links. Completing the unboxing also opens chapter 02. Photos are stored only for the current page session.
+`index.html`을 브라우저에서 열면 됩니다. 별도의 빌드나 서버 설치는 필요하지 않습니다.
+배포 주소: https://junghune0923-glitch.github.io/camera/
+
+## 코드를 읽는 순서
+
+1. `CODE_GUIDE.md`: 파일 역할, 실행 흐름, 자주 바꾸는 설정을 한국어로 설명합니다.
+2. `index.html`: 네비게이션과 기본 화면 구조입니다.
+3. `script.js`: 탭 이동과 3D 모델을 연결하는 시작점입니다.
+4. 관심 있는 탭의 모듈을 읽습니다.
+
+| 파일                             | 담당 기능                                      |
+| -------------------------------- | ---------------------------------------------- |
+| `intro.js`, `tape-audio.js`      | 1번 탭 상자·스티커·뜯는 소리                   |
+| `explorer.js`, `tool-physics.js` | 2번 탭 도구·모델 회전·다이얼·링·안내 화살표    |
+| `focus-rails.js`                 | 3번 탭 레일·과녁·투시·등장 모션·버튼 가림 처리 |
+| `shutter-lab.js`                 | 4번 탭 과녁 이동·별·셔터 시간·촬영·앨범        |
+| `web-audio.js`                   | 공통 효과음과 레일 마찰음                      |
+| `style.css`                      | 모든 탭의 배치·색·화면 크기별 스타일           |
+| `data.js`                        | 부품 설명과 기존 안내용 정적 데이터            |
+
+## 유지보수
+
+- `.prettierrc.json`은 들여쓰기와 줄바꿈 규칙입니다. 편집기의 Prettier 기능으로 정렬할 수 있습니다.
+- `models/`의 데이터와 `libs/`는 생성 데이터·외부 라이브러리이므로 일반 화면 수정 때 편집하지 않습니다.
+- 모델 원본 GLB는 보관용이며 웹에서 다운로드하지 않습니다. 와이어프레임 데이터는 처음 사용할 때만 불러옵니다.
+- 촬영 사진은 현재 페이지의 메모리에만 저장되며 새로고침하면 없어집니다.
+- 파일 수정 후 `node scripts/sync-assets.mjs`를 실행하면 파일 버전이 자동 갱신돼 이전 방문자의 캐시 문제를 방지합니다. Node.js가 설치된 환경에서 실행합니다.
