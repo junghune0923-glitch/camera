@@ -134,11 +134,16 @@ window.ZfcVendorReady.then(() => {
         });
       });
       const box = links[index].getBoundingClientRect();
+      const pillHeight = document.documentElement.classList.contains("camera-mobile")
+        ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--mobile-unit")) *
+          28
+        : 32;
+      block.style.height = pillHeight + "px";
       return {
         x: box.left - origin.left - 10,
         width: box.width + 20,
-        top: (origin.height - 32) / 2,
-        height: 32,
+        top: (origin.height - pillHeight) / 2,
+        height: pillHeight,
       };
     }
     function paint(box) {
@@ -836,7 +841,15 @@ window.ZfcVendorReady.then(() => {
       const referenceHeight = 2 * cam.position.z * Math.tan(THREE.MathUtils.degToRad(33 / 2));
       py -= (visibleHeight - referenceHeight) / 2;
     }
-    if (innerWidth <= 800) scale *= c === 3 ? 0.52 : 0.72;
+    if (document.documentElement.classList.contains("camera-mobile-portrait")) {
+      if (c === 1) scale *= 1.45;
+      if (c >= 2) {
+        // 세로 화면에서는 조작 가능한 렌즈·다이얼을 하단 카드 위로 들어 올립니다.
+        const visibleHeight = 2 * cam.position.z * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
+        py += visibleHeight * 0.27;
+        scale *= 1.35;
+      }
+    } else if (innerWidth <= 800) scale *= c === 3 ? 0.52 : 0.72;
     if (chapterChanged && c !== 0 && renderer) {
       renderer.domElement.getAnimations().forEach((a) => a.cancel());
       if (!reduced.matches && c < 2)

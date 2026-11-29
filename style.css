@@ -4859,3 +4859,239 @@ body.is-unboxing.unbox-kit-open .package-seal {
 .kit-icon-hover {
   opacity: 1;
 }
+
+/* 휴대폰: 물리 화면의 1px에 해당하는 단위로 읽기 크기·터치 영역을 유지합니다. */
+.camera-mobile {
+  --nav-height: calc(62 * var(--mobile-unit));
+}
+.camera-mobile .header {
+  height: var(--nav-height) !important;
+  padding: 0 calc(12 * var(--mobile-unit));
+  overflow: visible;
+  gap: calc(8 * var(--mobile-unit));
+}
+.camera-mobile .header .brand {
+  font-size: calc(19 * var(--mobile-unit)) !important;
+  letter-spacing: -1px;
+}
+.camera-mobile .header .brand span {
+  font-size: calc(6 * var(--mobile-unit)) !important;
+  margin-top: calc(5 * var(--mobile-unit));
+  letter-spacing: 1px;
+}
+.camera-mobile .header .edition {
+  display: none;
+}
+.camera-mobile .header nav {
+  gap: calc(10 * var(--mobile-unit));
+}
+.camera-mobile .header nav a {
+  display: flex;
+  align-items: center;
+  min-height: calc(44 * var(--mobile-unit));
+  font-size: calc(10 * var(--mobile-unit)) !important;
+  padding: calc(4 * var(--mobile-unit)) 0;
+  letter-spacing: 0;
+}
+.camera-mobile .header nav small {
+  font-size: calc(8 * var(--mobile-unit)) !important;
+  margin-right: calc(4 * var(--mobile-unit));
+}
+.camera-mobile .manual-trigger {
+  right: calc(12 * var(--mobile-unit)) !important;
+  top: calc(var(--nav-height) + 8 * var(--mobile-unit)) !important;
+  width: calc(44 * var(--mobile-unit));
+  height: calc(44 * var(--mobile-unit));
+  padding: calc(9 * var(--mobile-unit));
+}
+.camera-mobile .aperture-view-trigger {
+  left: auto !important;
+  right: calc(60 * var(--mobile-unit));
+  top: calc(var(--nav-height) + 8 * var(--mobile-unit)) !important;
+  width: calc(44 * var(--mobile-unit));
+  height: calc(44 * var(--mobile-unit));
+  padding: calc(9 * var(--mobile-unit));
+}
+.camera-mobile .aperture-view-trigger img {
+  width: 100%;
+  height: 100%;
+}
+.camera-mobile .lens-lab-controls,
+.camera-mobile .shutter-training-controls {
+  left: calc(14 * var(--mobile-unit));
+  bottom: calc(16 * var(--mobile-unit));
+  width: calc(200 * var(--mobile-unit));
+  padding: calc(10 * var(--mobile-unit));
+  background: #f5f5f4d9;
+  backdrop-filter: blur(12px);
+}
+.camera-mobile .lens-lab-controls label,
+.camera-mobile .shutter-training-controls label {
+  font-size: calc(11 * var(--mobile-unit));
+}
+.camera-mobile .lens-lab-controls output,
+.camera-mobile .shutter-training-controls output {
+  font-size: calc(14 * var(--mobile-unit));
+}
+.camera-mobile .lens-lab-controls label + label,
+.camera-mobile .shutter-training-controls label + label {
+  margin-top: calc(6 * var(--mobile-unit));
+}
+.camera-mobile .lens-lab-controls input,
+.camera-mobile .shutter-training-controls input {
+  height: calc(28 * var(--mobile-unit));
+  margin: 0;
+  background-size: 100% calc(1 * var(--mobile-unit));
+  background-repeat: no-repeat;
+  background-position: center;
+  touch-action: none;
+}
+.camera-mobile .lens-lab-controls input::-webkit-slider-thumb,
+.camera-mobile .shutter-training-controls input::-webkit-slider-thumb {
+  width: calc(12 * var(--mobile-unit));
+  height: calc(12 * var(--mobile-unit));
+  border-radius: 50%;
+}
+.camera-mobile .shutter-dark .shutter-training-controls {
+  background: #15191bd9;
+}
+.camera-mobile .shutter-theme,
+.camera-mobile .shutter-album {
+  width: calc(44 * var(--mobile-unit));
+  height: calc(60 * var(--mobile-unit));
+  bottom: calc(20 * var(--mobile-unit));
+  padding: calc(5 * var(--mobile-unit));
+}
+.camera-mobile .shutter-theme {
+  right: calc(65 * var(--mobile-unit));
+}
+.camera-mobile .shutter-album {
+  right: calc(14 * var(--mobile-unit));
+}
+.camera-mobile .shutter-theme > img,
+.camera-mobile .shutter-album > img {
+  width: calc(30 * var(--mobile-unit)) !important;
+  height: calc(30 * var(--mobile-unit)) !important;
+}
+.camera-mobile .shutter-theme > span,
+.camera-mobile .shutter-album > span {
+  font-size: calc(10 * var(--mobile-unit));
+}
+.camera-mobile .shutter-duration-display {
+  width: calc(190 * var(--mobile-unit));
+}
+.camera-mobile .shutter-duration-heading {
+  font-size: calc(10 * var(--mobile-unit));
+}
+.camera-mobile .manual-dialog {
+  width: 94vw;
+  padding: calc(12 * var(--mobile-unit));
+}
+.camera-mobile .manual-dialog button {
+  min-width: calc(44 * var(--mobile-unit));
+  min-height: calc(44 * var(--mobile-unit));
+  font-size: calc(16 * var(--mobile-unit));
+}
+.camera-mobile .kit-icon {
+  width: 155px;
+  height: 155px;
+}
+.camera-mobile-portrait {
+  --nav-height: calc(100 * var(--mobile-unit));
+}
+.camera-mobile-portrait .header {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: calc(8 * var(--mobile-unit));
+}
+.camera-mobile-portrait .header nav {
+  width: 100%;
+  justify-content: space-between;
+  gap: 0;
+}
+.camera-mobile-portrait .header nav a {
+  font-size: calc(10 * var(--mobile-unit)) !important;
+  min-height: calc(36 * var(--mobile-unit));
+}
+.camera-mobile-portrait .header .brand span {
+  display: none;
+}
+.camera-mobile-portrait .lens-lab-controls,
+.camera-mobile-portrait .shutter-training-controls {
+  bottom: calc(14 * var(--mobile-unit));
+  width: calc(220 * var(--mobile-unit));
+}
+.camera-mobile-portrait .manual-dialog {
+  width: 96vw;
+}
+.camera-mobile-portrait .shutter-duration-display {
+  top: auto;
+  bottom: calc(165 * var(--mobile-unit));
+}
+
+/* 탭 글자와 검정 선택 표시의 행 기준을 일치시킵니다. */
+.camera-mobile .header nav a {
+  display: block;
+  line-height: calc(36 * var(--mobile-unit));
+  min-height: 0;
+  padding: 0;
+}
+.camera-mobile .header nav .nav-pill-label small {
+  font-size: calc(8 * var(--mobile-unit));
+  margin-right: calc(4 * var(--mobile-unit));
+}
+.camera-mobile .header nav .nav-pill-label {
+  display: block;
+}
+.camera-mobile .shutter-duration-value {
+  font-size: calc(11 * var(--mobile-unit));
+}
+.camera-mobile .shutter-album b {
+  display: inline;
+  margin: 0;
+}
+.camera-mobile .explore-tools .tool-objects {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  gap: calc(8 * var(--mobile-unit));
+  left: 0;
+  right: 0;
+  bottom: calc(18 * var(--mobile-unit));
+}
+.camera-mobile .tool-objects button {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none !important;
+  width: calc(44 * var(--mobile-unit));
+  height: calc(44 * var(--mobile-unit));
+  padding: calc(8 * var(--mobile-unit));
+}
+.camera-mobile .tool-objects img {
+  width: 100%;
+  height: 100%;
+}
+.camera-mobile .tool-instruction,
+.camera-mobile .tool-caption {
+  display: none;
+}
+.camera-mobile .focus-rail-controls button {
+  width: calc(36 * var(--mobile-unit));
+  height: calc(36 * var(--mobile-unit));
+}
+.camera-mobile .focus-rail-controls svg {
+  width: calc(18 * var(--mobile-unit));
+  height: calc(18 * var(--mobile-unit));
+}
+.camera-mobile .focus-rail-controls output {
+  font-size: calc(10 * var(--mobile-unit));
+}
+.camera-mobile .target-focus-status {
+  font-size: calc(10 * var(--mobile-unit)) !important;
+}
+
+.camera-mobile .stage-2 .lens-lab .rail-mounted-target .target-focus-status {
+  bottom:calc(100% + 50 * var(--mobile-unit));
+}

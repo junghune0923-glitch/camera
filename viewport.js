@@ -6,6 +6,16 @@
 (() => {
   const design = { width: 2560, height: 1440 };
   const embedded = new URL(location.href).searchParams.get("_canvas") === "1";
+  // 휴대폰은 데스크톱 전체를 축소하지 않고 방향별 작업 폭을 사용합니다.
+  function layoutWidth(width, height) {
+    return Math.min(width, height) <= 600 ? (width > height ? 1280 : 900) : design.width;
+  }
+  function mobileLayout(width, height, value) {
+    const mobile = Math.min(width, height) <= 600;
+    document.documentElement.classList.toggle("camera-mobile", mobile);
+    document.documentElement.classList.toggle("camera-mobile-portrait", mobile && height >= width);
+    document.documentElement.style.setProperty("--mobile-unit", 1 / value + "px");
+  }
   const nativeRatio = window.devicePixelRatio || 1;
   let scale = 1;
   const ready =
@@ -34,13 +44,18 @@
       function fit() {
         const width = window.innerWidth,
           height = window.innerHeight;
-        scale = width / design.width;
+        const logicalWidth = layoutWidth(width, height);
+        scale = width / logicalWidth;
+        iframe.style.width = logicalWidth + "px";
         const logicalHeight = height / scale;
         iframe.style.height = logicalHeight + "px";
         shell.style.width = width + "px";
         shell.style.height = height + "px";
         iframe.style.transform = "scale(" + scale + ")";
-        iframe.contentWindow?.postMessage({ type: "camera-layout-scale", scale }, "*");
+        iframe.contentWindow?.postMessage(
+          { type: "camera-layout-scale", scale, width, height },
+          "*",
+        );
       }
       iframe.addEventListener("load", fit);
       window.addEventListener("resize", fit, { passive: true });
@@ -61,7 +76,8 @@
   }
   // 작은 화면에서 2560px짜리 버퍼를 그대로 그리지 않고 실제 표시 해상도에 맞춥니다.
   try {
-    scale = parent.innerWidth / design.width;
+    scale = parent.innerWidth / layoutWidth(parent.innerWidth, parent.innerHeight);
+    mobileLayout(parent.innerWidth, parent.innerHeight, scale);
   } catch {}
   try {
     Object.defineProperty(window, "devicePixelRatio", {
@@ -74,6 +90,7 @@
     const value = event.data.scale;
     if (typeof value === "number" && Number.isFinite(value) && value > 0) {
       scale = value;
+      mobileLayout(event.data.width, event.data.height, scale);
       window.dispatchEvent(new Event("resize"));
     }
   });
