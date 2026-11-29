@@ -305,13 +305,14 @@ window.createShutterLab = ({ stage }) => {
     captureFrame = 0,
     exposureTimer = 0,
     timerAnimation = null;
+  const portrait = () => document.documentElement.classList.contains("camera-mobile-portrait");
   const floorCache = new Map();
   function floorPosition(h) {
-    return (h * 190) / 600 + ((h * 0.68 - (h * 190) / 600) * 5) / 7;
+    return (h * 190) / 600 + ((h * 0.68 - (h * 190) / 600) * 5) / 7 - (portrait() ? h * 0.055 : 0);
   }
   // 변하지 않는 바닥·그리드·레일은 크기와 조명별로 캐시해 매 프레임 다시 만들지 않습니다.
   function drawFloor(context, w, h) {
-    const key = w + "x" + h + "-" + state.dark;
+    const key = w + "x" + h + "-" + state.dark + "-" + portrait();
     if (!floorCache.has(key)) {
       const background = document.createElement("canvas");
       background.width = w;
@@ -439,7 +440,9 @@ window.createShutterLab = ({ stage }) => {
   function drawTargetSurface(context, x, w, h) {
     const floor = floorPosition(h),
       ratio = w / Math.max(1, stage.clientWidth),
-      targetH = (Math.min(h * 0.6, (w * 0.28 * image.height) / image.width) * 5) / 7,
+      targetH =
+        ((Math.min(h * 0.6, (w * 0.28 * image.height) / image.width) * 5) / 7) *
+        (portrait() ? 1.6 : 1),
       targetW = (targetH * image.width) / image.height,
       center = x * w,
       blockW = targetW * 0.54,

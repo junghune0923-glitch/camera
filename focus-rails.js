@@ -88,11 +88,17 @@ window.createFocusRails = ({ stage, lab, onDistanceChange }) => {
       });
     } catch {}
   }
+  const portrait = () => document.documentElement.classList.contains("camera-mobile-portrait");
+  const boardScale = () => (portrait() ? 1.6 : 1);
   const factor = (d) => 1 / (1 + d * 0.32);
   // 1점 투시 계산: 멀수록 f가 작아져 중심 소실점으로 모이고 작게 보입니다.
   function project(lane, d, w, h) {
     const f = factor(d);
-    return { x: w / 2 + lane * w * 0.12 * f, y: (h * 190) / 600 + ((h * 410) / 600) * f, f };
+    return {
+      x: w / 2 + lane * w * 0.12 * f,
+      y: (h * 190) / 600 + ((h * 410) / 600) * f - (portrait() ? h * 0.065 : 0),
+      f,
+    };
   }
   const cameraShadow = document.createElement("div");
   cameraShadow.className = "focus-camera-floor-shadow";
@@ -200,7 +206,7 @@ window.createFocusRails = ({ stage, lab, onDistanceChange }) => {
     const pointList = (points) => points.map((p) => p.x + "," + p.y).join(" ");
     for (const t of targets) {
       const p = project(t.lane, t.current, w, h),
-        width = w * 0.405 * p.f,
+        width = w * 0.405 * p.f * boardScale(),
         paperHeight = width * 1.45,
         postHeight = 20 * p.f,
         elevation = 5 * p.f;
@@ -412,17 +418,17 @@ window.createFocusRails = ({ stage, lab, onDistanceChange }) => {
     const w = stage.clientWidth,
       h = stage.clientHeight,
       p = project(t.lane, t.current, w, h),
-      width = w * 0.405 * p.f,
+      width = w * 0.405 * p.f * boardScale(),
       height = width * 1.45,
       unit = w * 0.12,
-      worldHeight = (0.405 * 1.45) / 0.12,
+      worldHeight = (0.405 * 1.45 * boardScale()) / 0.12,
       baseElevation = 25 / unit,
       left = p.x - width / 2,
       top = p.y - height - 25 * p.f,
       angle = (progress * Math.PI) / 2;
     const corner = (side, isTop) => {
       const distance = t.current + (isTop ? worldHeight * Math.cos(angle) : 0),
-        q = project(t.lane + side * 1.6875, distance, w, h),
+        q = project(t.lane + side * 1.6875 * boardScale(), distance, w, h),
         elevation =
           baseElevation +
           ((1 - progress) * 20) / unit +

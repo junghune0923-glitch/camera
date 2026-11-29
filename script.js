@@ -842,12 +842,12 @@ window.ZfcVendorReady.then(() => {
       py -= (visibleHeight - referenceHeight) / 2;
     }
     if (document.documentElement.classList.contains("camera-mobile-portrait")) {
-      if (c === 1) scale *= 1.45;
+      if (c === 1) scale *= 2.9;
       if (c >= 2) {
         // 세로 화면에서는 조작 가능한 렌즈·다이얼을 하단 카드 위로 들어 올립니다.
         const visibleHeight = 2 * cam.position.z * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
         py += visibleHeight * 0.27;
-        scale *= 1.35;
+        scale *= 2.7;
       }
     } else if (innerWidth <= 800) scale *= c === 3 ? 0.52 : 0.72;
     if (chapterChanged && c !== 0 && renderer) {

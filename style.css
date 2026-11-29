@@ -5093,5 +5093,23 @@ body.is-unboxing.unbox-kit-open .package-seal {
 }
 
 .camera-mobile .stage-2 .lens-lab .rail-mounted-target .target-focus-status {
-  bottom:calc(100% + 50 * var(--mobile-unit));
+  bottom: calc(100% + 50 * var(--mobile-unit));
+}
+
+/* 세로 휴대폰 전용: 조절부를 장면 위쪽의 빈 공간으로 이동합니다. */
+.camera-mobile-portrait .lens-lab-controls,
+.camera-mobile-portrait .shutter-training-controls {
+  top: calc(var(--nav-height) + 16 * var(--mobile-unit));
+  bottom: auto;
+  left: calc(14 * var(--mobile-unit));
+  width: calc(210 * var(--mobile-unit));
+}
+
+.camera-mobile-portrait .lens-lab-controls,
+.camera-mobile-portrait .shutter-training-controls {
+  position:fixed;
+  top:calc(var(--nav-height) + 12 * var(--mobile-unit) - 100px);
+}
+.camera-mobile-portrait .shutter-duration-display {
+  bottom:calc(220 * var(--mobile-unit));
 }
